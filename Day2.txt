@@ -1,0 +1,155 @@
+@@@@spiral pattern program:
+
+Normal patteren:
+1)
+import java.util.*;
+public class Day2 {
+    public static void main(String args[]){
+       int row=6;
+        for(int i=1;i<=row;i++)
+        {
+            for(int j=1;j<=row;j++)
+            {
+                int top=i;
+                int left=j;
+                int bot=row-i+1;
+                int right=row-j+1;
+                int min=Math.min(Math.min(top,bot),Math.min(left,right));
+                System.out.print(min);
+            }
+            System.out.println();
+        }
+    }
+}
+
+o/p:
+111111
+122221
+123321
+123321
+122221
+111111
+====================================================================================================
+2)
+import java.util.*;
+public class Day2{
+    public static void main (String args[]){
+        Scanner sc=new Scanner(System.in);
+        int row=sc.nextInt();
+        for(int i=0;i<row;i++){
+            for(int j=0;j<row;j++){
+                int k=Math.min(Math.min(i,j),Math.min(row-i-1,row-j-1));
+                int m=row-2*k;
+                int start=row*row-m*m+1;
+                if(i==k)
+                    System.out.print((start+j-k)+" ");
+                else if(j==row-k-1)
+                    System.out.print((start+m-1+i-k)+" ");
+                else if(i==row-k-1)
+                    System.out.print((start+3*(m-1)-j+k)+" ");
+                else
+                    System.out.print((start+4*(m-1)-i+k)+" ");
+            }
+            System.out.println();
+        }
+    }
+}
+
+o/p:
+5
+1 2 3 4 5 
+16 17 18 19 6 
+15 24 25 20 7 
+14 23 22 21 8 
+13 12 11 10 9 
+PS C:\Placement> 
+=========================================================================================================
+3)Prime Number
+
+import java.util.*;
+public class Day2 {
+    public static void main(String[] args)
+    {
+        Scanner sc = new Scanner(System.in);
+        int b=0;
+        int a = sc.nextInt();
+        for(int i=2;i<=a;i++){
+          if(a%i==0){
+            b++;
+            System.out.println(i);
+          }
+          else
+          continue;
+        }
+        if(b==1)
+        System.out.println("Prime");
+        else
+        System.out.println("Not prime");
+    }
+}
+===============================================================================================================-
+3.1) reverse
+
+import java.util.*;
+public class Day2 {
+    public static void main(String[] args)
+    {
+        Scanner sc = new Scanner(System.in);
+        int b=0;
+        int a = sc.nextInt();
+        for(int i=2;i<=a;i++){
+          if(a%i==0){
+            b++;
+            System.out.println(i);
+          }
+          else
+          continue;
+        }
+        if(b==1)
+        System.out.println("Prime");
+        else
+        System.out.println("Not prime");
+    }
+}
+
+O/P:
+
+100
+Divisors: 1 100 2 50 4 25 5 20 10 
+Divisor count: 9
+100 is a Non-Prime number
+PS C:\Placement> ^C
+PS C:\Placement> 
+========================================================================================================
+4) Adam numbers (with returntype with arguments)
+
+program:
+import java.util.*;
+class Day2
+{
+    public static int reverse(int n)
+    {
+        int rev=0;
+        while(n!=0){
+            rev=rev*10+(n%10);
+            n=n/10;
+        }
+        return rev;
+    }
+    public static void main(String arg[]){
+        Scanner sc=new Scanner(System.in);
+        int num=sc.nextInt();
+        int sq=num*num;
+        int r=reverse(num);
+        int sqr=r*r;
+        int r1=reverse(sqr);
+        if(r1==sq)
+            System.out.println("Adam number");
+        else
+            System.out.println("not Adam number");
+    }
+}
+O/P:
+12
+Adam number
+PS C:\Placement> 
