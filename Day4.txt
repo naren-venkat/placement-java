@@ -1,0 +1,287 @@
+program 1: Array
+import java.util.*;
+public class Day4 {
+    public static void main (String args[]){
+        Scanner sc=new Scanner(System.in);
+        int sum=0;
+        System.out.println("Enter the size");
+        int n=sc.nextInt();
+        int arr[]=new int[n];
+        System.out.println("Enter the Elements");
+        for(int i=0;i<n;i++)
+            arr[i]=sc.nextInt();
+        System.out.println("Enter lucky number");
+        int lucky=sc.nextInt();
+        for(int i=0;i<n;i++){
+            int last=arr[i]%10;
+            if(last == lucky){
+                System.out.print(arr[i]+" ");
+                sum=sum+arr[i];
+                }
+        }
+        System.out.println("\nAnswer:"+sum);    }
+    
+}
+-----------------------------------------------------------------------------
+
+program 2:(Array using lucky number check entire given number in the having lucky number)
+
+import java.util.*;
+public class Day4 {
+    public static void main(String[] args) {
+      Scanner sc = new Scanner(System.in);
+      int sum = 0,samp=0;
+      System.out.print("Enter the size: ");
+      int n = sc.nextInt();
+      int arr[]=new int[n];
+      System.out.println();
+      for(int i = 0;i<n;i++)
+      arr[i]=sc.nextInt();
+      System.out.println();
+      int lucky = sc.nextInt();
+      for(int i = 0;i<n;i++){
+        samp = arr[i];
+        while(samp>0){
+          int last = samp%10;
+          if(last == lucky){
+          sum=sum+arr[i];
+          samp/=10;
+          }
+          else
+          samp/=10;
+        }
+      }
+      System.out.println("\nAnswer: "+sum);
+    }
+}
+
+o/p:
+Enter the size: 4
+
+12
+23
+32
+33
+
+2
+
+Answer: 67
+PS C:\Placement> 
+
+
+
+
+----------------------------------------------------------------------------------------
+program: Min and max
+
+import java.util.*;
+public class Day4 {
+    public static void main(String[] args) {
+      Scanner sc = new Scanner(System.in);
+      int n=sc.nextInt();
+      int arr[]=new int[n];
+      for(int i=0;i<n;i++)
+      arr[i]=sc.nextInt();
+      int min=arr[0],max=arr[0];
+      for(int i=0;i<n;i++){
+        if(arr[i]<min)
+        min=arr[i];
+        else if(arr[i]>max)
+        max=arr[i];
+      }
+      System.out.println(min+" "+max);
+    }
+}
+
+o/p:
+4
+
+12
+34
+56
+23
+12 
+
+56
+PS C:\Placement> 
+
+===================================================================================
+program: Second Maximum Number to find
+
+import java.util.*;
+public class Day4 {
+    public static void main(String[] args) {
+      Scanner sc = new Scanner(System.in);
+      int n=sc.nextInt();
+      int arr[]=new int[n];
+      for(int i=0;i<n;i++)
+      arr[i]=sc.nextInt();
+      int max=Integer.MIN_VALUE,mi=-1;
+      for(int i=0;i<n;i++){
+        if(max<arr[i]){
+          max=arr[i];
+          mi=i;
+        }
+      }
+      max=Integer.MIN_VALUE;
+      for(int i=0;i<n;i++){
+        if(max<arr[i] && i!=mi)
+        max=arr[i];
+      }
+      System.out.println(max);
+    }
+}
+
+o/p:
+5
+23
+4
+67
+34
+2
+34
+PS C:\Placement> 
+
+===========================================================================================
+program: 2nd program for min and max
+
+import java.util.*;
+public class Day4 {
+    public static void main(String[] args) {
+      Scanner sc = new Scanner(System.in);
+      int n=sc.nextInt();
+      int arr[]=new int[n];
+      for(int i=0;i<n;i++)
+      arr[i]=sc.nextInt();
+      int max=arr[0],smax=arr[1];
+      if(max<smax){
+        max=arr[1];
+        smax=arr[0];
+      }
+      for(int i=2;i<n;i++){
+        if(max<arr[i]){
+          smax=max;
+          max=arr[i];
+        }
+        else if(smax<arr[i] && max>arr[i])
+        smax=arr[i];
+      }System.out.println(smax);
+    }
+}
+
+o/p:
+5
+43
+34
+67
+2
+9
+43
+
+------------------------------------------------------------------------------------------
+program: K(th) maths problem
+
+import java.util.*;
+class Day4 {
+    public static void main(String[] args) {
+        Scanner sc=new Scanner(System.in);
+        int n=sc.nextInt();
+        int arr[]=new int[n];
+        for(int i=0;i<n;i++)
+            arr[i]=sc.nextInt();
+        int k=sc.nextInt();
+        int arr2[]=new int[n];
+        int max=0,mi=0;
+        for(int i=0;i<k;i++){
+            max=Integer.MIN_VALUE;
+            mi=-1;
+            for(int j=0;j<n;j++){
+                if(arr2[j]==0 && max<arr[j] ){
+                    max=arr[j];
+                    mi=j;
+                }
+            }
+            arr2[mi]=1;
+            System.out.println(Arrays.toString(arr2));
+        }
+        System.out.println(max);
+  }
+}
+
+
+o/p:
+8
+10
+14
+58
+32
+45 
+62
+3
+96
+4
+[0, 0, 0, 0, 0, 0, 0, 1]
+[0, 0, 0, 0, 0, 1, 0, 1]
+[0, 0, 1, 0, 0, 1, 0, 1]
+[0, 0, 1, 0, 1, 1, 0, 1]
+45
+PS C:\Placement> 
+
+------------------------------------------------------------------------------------
+					HOME WORK
+program 1:
+
+import java.util.*;
+public class Day4 {
+    static void convertToBinary(int n) {
+        if (n == 0) {
+            return;
+        }
+        convertToBinary(n / 2);
+        System.out.print(n % 2);
+    }
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+        int n = sc.nextInt();
+
+        if (n == 0) {
+            System.out.println(0);
+        } else {
+            convertToBinary(n);
+        }
+        sc.close();
+    }
+}
+o/p:
+10
+1010
+PS C:\Placement> 
+-------------------------------------------------
+program 2:
+
+import java.util.*;
+public class Day4 {
+    static int[] dp = new int[46];
+    static int countWays(int n) {
+        if (n == 0 || n == 1) {
+            return 1;
+        }
+        if (dp[n] != 0) {
+            return dp[n];
+        }
+        dp[n] = countWays(n - 1) + countWays(n - 2);
+        return dp[n];
+    }
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+        int n = sc.nextInt();
+        System.out.println(countWays(n));
+        sc.close();
+    }
+}
+
+o/p:
+5
+8
+PS C:\Placement> 
+========================================================================================================
