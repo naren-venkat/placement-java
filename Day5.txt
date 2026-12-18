@@ -1,0 +1,249 @@
+1) PROBLEM STATEMENT PROGRAM RAIN WATER (Burt Force Method)
+
+import java.util.*;
+public class  {
+    public static void main(String[] args) {
+      Scanner sc = new Scanner(System.in);
+      int n = sc.nextInt();
+      int arr[] = new int[n];
+      int sum=0,lmax=0,rmax=0,min=0;
+      for(int i=0;i<n;i++){
+      arr[i]=sc.nextInt();
+      }
+      for(int i=1;i<n-1;i++){
+        lmax=arr[i-1];
+        rmax=arr[i+1];
+        for(int j=i-1;j>=0;j--){
+          if(arr[j]>lmax)
+          lmax=arr[j];
+        }
+        for(int j=i+1;j<n;j++){
+          if(arr[j]>rmax)
+          rmax=arr[j];
+      }
+      min = Math.min(lmax,rmax);
+      if((min-arr[i])>0)
+      sum=sum+(min-arr[i]);
+	System.out,println(min-arr[i]);
+    }
+    System.out.println(sum);
+}
+}O/P:
+
+10
+7
+0
+4
+2
+5
+0
+6
+4
+0
+5
+6
+2
+4
+1
+6
+1
+5
+25
+PS C:\Placement> 
+
+Time Complexity -> O(n^2)
+
+==============================================================================================================================
+				2) RAIN WATER PROBLEM( USING DYNAMIC METHOD)
+
+import java.util.Scanner;
+public class Day5 {
+    public static void main(String[] args) {
+   Scanner sc = new Scanner(System.in);
+   int n = sc.nextInt();
+   int[] arr = new int[n];
+   for (int i = 0; i < n; i++) {
+   arr[i] = sc.nextInt();
+    }
+   int[] left = new int[n];
+   int[] right = new int[n];
+   left[0] = arr[0];
+   for (int i = 1; i < n; i++) {
+   left[i] = Math.max(left[i - 1], arr[i]);
+    }
+   right[n - 1] = arr[n - 1];
+   for (int i = n - 2; i >= 0; i--) {
+   right[i] = Math.max(right[i + 1], arr[i]);
+    }
+   int result = 0;
+   for (int i = 0; i < n; i++) {
+   result = result + Math.min(left[i], right[i]) - arr[i];
+   }
+   System.out.println(result);
+   sc.close();
+    }
+}
+
+o/p:
+10
+7
+0
+4
+2
+5
+0
+6
+4
+0
+5
+25
+PS C:\Placement> 
+
+
+====================================================================================================================================
+PROGRAM:(TWO POINTER PROGRAM)
+
+
+class Solution {
+    public int trap(int[] height) {
+        int l = 0, r = height.length - 1;
+        int leftMax = 0, rightMax = 0, result = 0;
+
+        while (l < r) {
+            if (height[l] < height[r]) {
+                if (height[l] >= leftMax) leftMax = height[l];
+                else result += leftMax - height[l];
+                l++;
+            } else {
+                if (height[r] >= rightMax) rightMax = height[r];
+                else result += rightMax - height[r];
+                r--;
+            }
+        }
+        return result;
+    }
+}
+
+o/p:
+10
+7-
+0
+4
+2
+5
+0
+6
+4
+0
+
+=======================================================================================================================
+
+							home work
+
+1)The Supermarket Sales Investigation
+Problem Statement
+Jennifer manages a supermarket named FreshMart, where the daily sales amounts are recorded continuously throughout the month. During a monthly review, her financial advisor, Karthik, suggests identifying the days on which the supermarket performed better than its overall average.
+Jennifer wants to know how many days generated sales strictly greater than the average sales amount and how much revenue was collectively generated on those particular days. She also wants to display the average daily sales amount as part of the financial report.
+Given the sales records for N consecutive days, help Jennifer generate the required report.
+Input Format
+The first line contains an integer N representing the number of days.
+The second line contains N space-separated integers representing daily sales amounts.
+Output Format
+Print the average sales amount rounded to two decimal places, the number of days exceeding the average, and the total sales generated on those days, separated by spaces.
+Sample Input 1:
+5
+100 200 300 400 500
+Sample Output 1:
+300.00 2 900
+Sample Input 2:
+4
+50 50 50 50
+Sample Output 2:
+50.00 0 0
+Sample Input 3:
+5
+10 20 30 40 60
+Sample Output 3:
+32.00 2 100
+
+Program:
+
+import java.util.*;
+
+class Main {
+    public static void main(String[] args) {
+        Scanner sc=new Scanner(System.in);
+        int n=sc.nextInt();
+        int a[]=new int[n];
+        int sum=0;
+        for (int i=0;i<n;i++) {
+            a[i]=sc.nextInt();
+            sum=sum+a[i];
+        }
+        double avg=(double)sum/n;
+        int count=0;
+        int total=0;
+        for (int i=0;i<n;i++) {
+            if(a[i]>avg) {
+                count++;
+                total =total+a[i];
+            }
+        }
+        System.out.printf("%.2f %d %d",avg,count,total);
+    }
+}
+
+output:
+4
+20 30 40 50
+35.00 2 90
+
+2)The Museum's Missing Artifact
+Problem Statement
+An international museum managed by Dr. Elizabeth receives a collection of historical artifacts numbered consecutively from 1 to N. During transportation, exactly one artifact disappears from the collection.
+The remaining artifacts arrive in an unordered arrangement, making it difficult for the museum assistant, Naveen, to identify the missing artifact by manually examining the identification numbers.
+The museum director confirms that none of the remaining identification numbers are duplicated and every number belongs to the original collection.
+Given the original collection size and the identification numbers of the received artifacts, help Naveen identify the missing artifact.
+Input Format
+The first line contains N, the original number of artifacts.
+The second line contains N − 1 distinct identification numbers.
+Output Format
+Print the missing artifact identification number.
+Sample Input 1:
+5
+1 2 4 5
+Sample Output 1:
+3
+Sample Input 2:
+6
+6 1 2 3 4
+Sample Output 2:
+5
+Sample Input 3:
+4
+2 3 4
+Sample Output 3:
+1
+
+Program:
+import java.util.Scanner;
+
+class Main {
+    public static void main(String[] args) {
+        Scanner sc=new Scanner(System.in);
+        int n=sc.nextInt();
+        int sum=0;
+        for (int i=1;i<n;i++) {
+            int a=sc.nextInt();
+            sum=sum+a;
+        }
+        int total=n*(n+1)/2;
+        int missing=total-sum;
+        System.out.println(missing);
+    }
+}
+output:
+5
+1 2 4 5 6
+3
+=================================================================================================================================
