@@ -1,0 +1,471 @@
+Program 1:
+						String Concepts
+import java.util.*;
+public class Day66 {
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+        String s1=sc.nextLine();
+        String srev="";
+        for(int i=0;i<s1.length();i++)
+        srev=s1.charAt(i)+srev;
+        int flag=0;
+        for(int i=0;i<s1.length();i++){
+          if(s1.charAt(i)!=srev.charAt(i)){
+            flag=1;
+            break;
+          }
+        }
+        if(flag==0)
+          System.out.println("Palindrome");
+          else
+          System.out.println("No Palindrome");
+    }
+}
+
+o/p:
+amma
+Palindrome
+PS C:\Placement> 
+====================================================================================================================
+
+Program 2:
+
+import java.util.*;
+public class Day66 {
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+        String s1=sc.nextLine();
+        int lc=0,uc=0,dc=0,spc=0,sp=0;
+        for(int i=0;i<s1.length();i++){
+          char ch=s1.charAt(i);
+          if(ch>='A' && ch<='Z')
+          uc++;
+          else if(ch>='a' &&ch<='z')
+          lc++;
+          else if(ch>='0' && ch<='9')
+          dc++;
+          else if(ch==' ')
+          spc++;
+          else sp++;
+        }
+        System.out.println(uc+" "+lc+" "+dc+" "+spc+" "+sp);
+    }
+}
+
+o/p:
+NaR eN@
+3 2 0 1 1
+PS C:\Placement> 
+================================================================================================================================
+program 3:
+
+import java.util.*;
+public class Day66 {
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+        String s1=sc.nextLine();
+        int freq[]=new int[26];
+        for(int i=0;i<s1.length();i++){
+          char ch=s1.charAt(i);
+          freq[ch-'a']++;
+        }
+        
+        for(int i=0;i<s1.length();i++){
+          char ch=s1.charAt(i);
+          if(freq[ch-'a']==1){
+            System.out.print(ch+" ");
+            System.out.println(i);
+            System.exit(0);
+          }
+        }
+        System.out.println(-1);
+    }
+}
+o/p:
+leetcode
+l 0
+PS C:\Placement> 
+====================================================================================================================
+
+					Home work
+1) The Warehouse Weight Inspection
+
+Concepts: Array recursion and conditional statements.
+
+Problem Statement
+
+A logistics company stores packages of different weights inside a warehouse. Before loading the packages into a delivery vehicle, the company must identify the packages that exceed the vehicle's permitted individual package weight.
+
+The inspection system examines packages one at a time and moves to the next package after completing each inspection. The warehouse manager, Divya, wants to determine both the number of overweight packages and their combined weight.
+
+Write a Java program to perform the inspection using recursion.
+
+Input Format
+
+The first line contains an integer N representing the number of packages.
+
+The second line contains N space-separated integers representing package weights.
+
+The third line contains an integer W representing the permitted weight limit.
+
+Output Format
+
+The first line contains the number of overweight packages.
+
+The second line contains their combined weight.
+
+Sample Input 1
+
+5
+10 25 30 15 40
+20
+
+Sample Output 1
+
+3
+95
+
+Sample Input 2
+
+4
+5 10 15 20
+25
+
+Sample Output 2
+
+0
+0
+
+Sample Input 3
+
+6
+12 18 24 30 36 42
+24
+
+Sample Output 3
+
+3
+108
+
+Constraints
+
+1 ≤ N ≤ 1000
+
+1 ≤ Package weight ≤ 10000
+
+1 ≤ W ≤ 10000
+
+
+program:
+import java.util.*;
+public class Day66{
+    static int count=0;
+    static int sum=0;
+    static void inspect(int arr[],int index,int w) {
+        if (index==arr.length) {
+            return;
+        }
+        if (arr[index]>w) {
+            count++;
+            sum+=arr[index];
+        }
+        inspect(arr,index+1,w);
+    }
+    public static void main(String args[]) {
+        Scanner sc=new Scanner(System.in);
+        int n=sc.nextInt();
+        int arr[]=new int[n];
+        for (int i=0;i<n;i++) {
+            arr[i]=sc.nextInt();
+        }
+        int w=sc.nextInt();
+        inspect(arr,0,w);
+        System.out.println(count);
+        System.out.println(sum);
+    }
+}
+
+o/p:
+5
+10 25 30 15 40
+20
+
+3
+95
+
+2) A package is overweight only when its weight is strictly greater than W.
+
+Loops are allowed for reading input but not for processing the array.
+
+The Emergency Rescue Mission
+
+Difficulty: Very Hard
+
+Problem Statement
+
+A disaster management team led by Captain William is attempting to deliver an emergency supply package to an isolated location. A specially designed launcher positioned on an elevated platform launches the package with a known initial velocity and at a specified angle above the horizontal ground.
+
+The navigation officer, Aishwarya, must predict the package's movement before initiating the launch. She needs to determine the maximum height reached by the package above ground level, the total duration for which it remains in the air, and the horizontal distance travelled before touching the ground.
+
+Given the initial velocity, launch angle, and platform height, calculate the required values. Assume that air resistance is negligible and gravitational acceleration is constant at 9.8 m/s².
+
+Initial velocity20 m/s
+
+Launch angle45°
+
+Platform height10 m
+
+Maximum height
+
+20.20 m
+
+Flight time
+
+3.47 s
+
+Range
+
+49.12 m
+
+Sample Input 1
+
+20 45 0
+
+Sample Output 1
+
+Maximum Height: 10.20
+
+Flight Time: 2.89
+
+Horizontal Distance: 40.82
+
+Sample Input 2
+
+20 30 10
+
+Sample Output 2
+
+Maximum Height: 15.10
+
+Flight Time: 2.78
+
+Horizontal Distance: 48.11
+
+Sample Input 3
+
+30 60 0
+
+Sample Output 3
+
+Maximum Height: 34.44
+
+Flight Time: 5.30
+
+Horizontal Distance: 79.53
+
+Constraints
+
+1 ≤ Velocity ≤ 1000
+
+1 ≤ Angle ≤ 89
+
+0 ≤ PlatformHeight ≤ 1000
+
+g = 9.8 m/s².
+
+program:
+
+import java.util.*;
+public class Day66 {
+    public static void main(String args[]) {
+        Scanner sc=new Scanner(System.in);
+        double v=sc.nextDouble();
+        double angle=sc.nextDouble();
+        double h=sc.nextDouble();
+        double g=9.8;
+        double rad=Math.toRadians(angle);
+        double vx=v*Math.cos(rad);
+        double vy=v*Math.sin(rad);
+        double maxHeight=h+(vy*vy)/(2*g);
+        double flightTime=(vy+Math.sqrt(vy*vy+2*g*h))/g;
+        double distance=vx*flightTime;
+        System.out.printf("Maximum Height: %.2f%n",maxHeight);
+        System.out.printf("Flight Time: %.2f%n",flightTime);
+        System.out.printf("Horizontal Distance: %.2f%n",distance);
+    }
+}
+
+o/p:
+20 30 10
+Maximum Height: 15.10
+Flight Time: 2.78
+Horizontal Distance: 48.11
+
+3) The Digital Storage Compression
+
+Concepts: StringBuilder, consecutive character counting and run-length encoding.
+
+Problem Statement
+
+A digital storage company develops a lightweight compression mechanism under the supervision of engineers Christopher and Vaishnavi.
+
+The company discovers that many stored messages contain long sequences of identical consecutive characters. Instead of storing every repeated character separately, the engineers decide to represent each uninterrupted sequence using its character followed by the number of times it occurs.
+
+Characters appearing only once in a sequence must also be followed by the number 1.
+
+Given the original message, generate its compressed representation.
+
+Input Format
+
+A single string S containing lowercase English letters.
+
+Output Format
+
+Print the compressed representation of the given string.
+
+Sample Input 1:
+
+aaabbcccc
+
+Sample Output 1:
+
+a3b2c4
+
+Sample Input 2:
+
+abcd
+
+Sample Output 2:
+
+a1b1c1d1
+
+Sample Input 3:
+
+aaaaaa
+
+Sample Output 3:
+
+a6
+
+Constraints
+
+1 ≤ S.length() ≤ 10⁵
+
+S contains lowercase English letters only.
+
+Only consecutive occurrences must be grouped.
+
+The original order must be preserved.
+
+Expected time complexity: O(N).
+
+
+program:
+
+import java.util.*;
+public class Day66 {
+    public static void main(String args[]) {
+        Scanner sc=new Scanner(System.in);
+        String s=sc.nextLine();
+        StringBuilder sb=new StringBuilder();
+        int count=1;
+        for (int i=0;i<s.length();i++) {
+            if (i<s.length()-1&&s.charAt(i)==s.charAt(i+1)){
+                count++;
+            } else {
+                sb.append(s.charAt(i));
+                sb.append(count);
+                count=1;
+            }
+        }
+        System.out.println(sb);
+    }
+}
+
+o/p:
+aaaaaa
+
+a6
+
+4) The Newspaper Publishing Error
+
+Concepts: String splitting, word reversal and whitespace handling.
+
+Problem Statement
+
+A newspaper publishing company managed by Samantha receives articles from an outdated communication system.
+
+Due to a software malfunction, the words in every received sentence appear in reverse order. However, the characters inside each individual word remain correctly arranged.
+
+The editor, Miguel, also discovers that unnecessary spaces have been inserted between words and at the beginning or end of the sentences.
+
+Given a received sentence, restore the correct word arrangement and ensure that exactly one space separates consecutive words.
+
+Input Format
+
+A single line containing a sentence S.
+
+Output Format
+
+Print the sentence with the order of words reversed and unnecessary spaces removed.
+
+Sample Input 1:
+
+world hello
+
+Sample Output 1:
+
+hello world
+
+Sample Input 2:
+
+Java is programming
+
+Sample Output 2:
+
+programming is Java
+
+Sample Input 3:
+
+one two three four
+
+Sample Output 3:
+
+four three two one
+
+Constraints
+
+1 ≤ S.length() ≤ 10⁵
+
+S contains letters, digits and spaces.
+
+At least one word is present.
+
+The characters inside each word must remain unchanged.
+
+Expected time complexity: O(N).
+
+program:
+import java.util.*;
+public class Day66 {
+    public static void main(String args[]) {
+        Scanner sc=new Scanner(System.in);
+        String s=sc.nextLine();
+        String arr[]=s.trim().split("\\s+");
+        StringBuilder sb=new StringBuilder();
+        for (int i=arr.length-1;i>=0;i--) {
+            sb.append(arr[i]);
+            if(i>0){
+                sb.append(" ");
+            }
+        }
+        System.out.println(sb);
+    }
+}
+
+o/p:
+
+world hello
+
+hello world
+=======================================================================================================================================================
