@@ -1,0 +1,1289 @@
+------------------------------------OOPS CONCEPT----------------------------------------------
+problem 1:
+
+The Smart Electricity Billing System
+Difficulty: Basic
+Concepts: Class creation, instance variables, objects and instance methods.
+
+Problem Statement
+
+An electricity distribution company managed by Mr. Anderson plans to replace its manual billing process with a computerized system. Every household registered with the company has a unique consumer identification number, a consumer name and a record of electricity consumption.
+
+The billing officer, Dharshini, introduces a progressive charging system in which the first 100 units are charged at ₹2 per unit, the next 100 units at ₹3 per unit and any remaining units at ₹5 per unit.
+
+Additionally, every household must pay a fixed maintenance charge of ₹50, irrespective of its electricity consumption.
+
+The company wants to maintain each household's information as an independent entity so that electricity bills can be calculated and displayed without affecting other consumers' records.
+
+Write a Java program using classes, objects and methods to generate the electricity bill.
+
+Class and Method Requirements
+Define a class named ElectricityBill containing:
+
+Instance variables:
+int consumerId
+String consumerName
+int unitsConsumed
+
+
+Methods:
+void setDetails(int id, String name, int units) – Initializes consumer details.
+double calculateBill() – Calculates the electricity bill using progressive charges.
+void displayBill() – Displays the consumer details and final bill amount.
+Create an object of the class inside the main() method and invoke the appropriate methods.
+Input Format
+
+The first line contains an integer representing the consumer ID.
+
+The second line contains the consumer name.
+
+The third line contains the number of electricity units consumed.
+
+Output Format
+The first line contains the consumer ID and consumer name, separated by a space.
+
+The second line contains the total bill amount rounded to two decimal places.
+
+Sample Input 1:
+
+101
+Arun
+80
+
+Sample Output 1:
+
+101 Arun
+210.00
+
+Sample Input 2:
+
+102
+Jessica
+150
+
+Sample Output 2:
+
+102 Jessica
+400.00
+
+Sample Input 3:
+
+103
+Vikram
+250
+
+Sample Output 3:
+
+103 Vikram
+800.00
+
+Sample Input 4:
+
+104
+Meera
+0
+
+Sample Output 4:
+
+104 Meera
+50.00
+
+Sample Input 5:
+
+105
+Robert
+100
+
+Sample Output 5:
+
+105 Robert
+250.00
+
+Sample Input 6:
+
+106
+Nivetha
+200
+
+Sample Output 6:
+
+106 Nivetha
+550.00
+
+Constraints
+1 ≤ consumerId ≤ 10⁶
+
+1 ≤ consumerName.length() ≤ 50
+
+0 ≤ unitsConsumed ≤ 10⁵
+
+Consumer names contain only English letters.
+
+Electricity charges must be calculated progressively.
+
+All consumer information must be stored in instance variables.
+
+Bill calculation must be performed inside calculateBill().
+
+Expected time complexity: O(1).
+
+Expected auxiliary space complexity: O(1).
+
+program:
+import java.util.*;
+class ElectricityBill {
+    int consumerId;
+    String consumerName;
+    int unitsConsumed;
+    void setDetails(int id,String name,int units) {
+        consumerId=id;
+        consumerName=name;
+        unitsConsumed=units;
+    }
+    double calculateBill() {
+        double bill=50;
+        if (unitsConsumed<=100) {
+            bill=bill+(unitsConsumed*2);
+        }
+        else if(unitsConsumed<=200) {
+            bill=bill+(100*2);
+            bill=bill+((unitsConsumed-100)*3);
+        }
+        else {
+            bill=bill+(100*2);
+            bill=bill+(100*3);
+            bill=bill+((unitsConsumed-200)*5);
+        }
+        return bill;
+    }
+    void displayBill() {
+        System.out.println(consumerId+" "+consumerName);
+        System.out.printf("%.2f%n",calculateBill());
+    }
+}
+public class Day8{
+    public static void main(String[] args){
+        Scanner sc=new Scanner(System.in);
+        int id=sc.nextInt();
+        String name=sc.next();
+        int units=sc.nextInt();
+        ElectricityBill obj=new ElectricityBill();
+        obj.setDetails(id,name,units);
+        obj.displayBill();
+    }
+}
+o/p:
+101
+Arun
+120
+101 Arun
+310.00
+PS C:\Placement>
+=====================================================================================================================================================
+                                              CONSTRUCTOR
+import java.util.*;
+class Sample
+{
+int no,u;
+String n;
+public Sample(int no1,String n1,int u1)
+{
+no=no1;
+n=n1;
+u=u1;
+}
+public double calculateBill()
+{
+double tot=0;
+if(u>200)
+{
+u=u-200;
+tot=tot+(u*5)+550;
+}
+else if(u<=200 && u>=101)
+{
+u=u-100;
+tot=tot+(u*3)+250;
+}
+else
+{
+tot=tot+(u*2)+50;
+}
+return tot;
+}
+public void displayBill()
+{
+System.out.println(no+" "+n);
+System.out.printf("%.2f",calculateBill());
+}
+public static void main(String arg[])
+{
+Scanner sc=new Scanner(System.in);
+int num=sc.nextInt();
+String name=sc.next();
+int unit=sc.nextInt();
+Sample s1=new Sample(num,name,unit);
+
+s1.displayBill();
+}}
+o/p:
+101
+Arun
+120
+101 Arun
+310.00
+PS C:\Placement>
+===========================================================================================================================================================================
+								STATIC KEYWORD
+program:.
+import java.util.*;
+
+
+class Sample
+{
+int no,u;
+String n;
+public Sample(int no1,String n1,int u1)
+{
+no=no1;
+n=n1;
+u=u1;
+}
+public double calculateBill()
+{
+double tot=0;
+if(u>200)
+{
+u=u-200;
+tot=tot+(u*5)+550;
+}
+else if(u<=200 && u>=101)
+{
+u=u-100;
+tot=tot+(u*3)+250;
+}
+else
+{
+tot=tot+(u*2)+50;
+}
+return tot;
+}
+
+public static void main(String arg[])
+{
+
+
+Sample1.displayBill();
+}}
+class Sample1
+    {
+        public static void displayBill()
+{
+    Scanner sc=new Scanner(System.in);
+int num=sc.nextInt();
+String name=sc.next();
+int unit=sc.nextInt();
+Sample s1=new Sample(num,name,unit);
+System.out.println(s1.no+" "+s1.n);
+System.out.printf("%.2f",s1.calculateBill());
+}
+    }
+
+
+o/p:
+101
+Arun
+120
+101 Arun
+310.00
+PS C:\Placement>
+=================================================================================================================================
+		Concepts: Method overloading, compile-time polymorphism, method return values and mathematical calculations.
+problem:
+The Intelligent Manufacturing Cost Estimator
+Difficulty: Intermediate to Advanced
+Concepts: Method overloading, compile-time polymorphism, method return values and mathematical calculations.
+
+Problem Statement:
+
+A manufacturing company managed by Dr. Fernandez produces customized metal plates in different geometric shapes. Depending on customer requirements, the company manufactures square, rectangular and circular plates.
+The production engineer, Nandhini, discovers that maintaining separate cost calculation systems for every shape makes the manufacturing software difficult to manage.
+The company decides to introduce a unified calculation mechanism that accepts different measurements depending on the requested shape.
+The manufacturing cost of a plate depends on its surface area and the material selected by the customer.
+Steel costs ₹5 per square unit, aluminium costs ₹8 per square unit and copper costs ₹12 per square unit.
+The company wants all manufacturing cost calculations to be performed using methods having the same name but accepting different combinations of parameters.
+Given the shape, dimensions and material of each requested plate, write a Java program to calculate its manufacturing cost.
+Class and Method Requirements
+Define a class named ManufacturingEstimator.
+
+Overloaded methods:
+double calculateCost(int side, int material) – Calculates the manufacturing cost of a square plate.
+double calculateCost(int length, int breadth, int material) – Calculates the manufacturing cost of a rectangular plate.
+double calculateCost(double radius, int material) – Calculates the manufacturing cost of a circular plate.
+
+Additional method:
+- double getMaterialRate(int material) – Returns the manufacturing rate for the selected material.
+Manufacturing Formulas
+Shape
+Area
+
+Square
+Side × Side
+
+Rectangle
+Length × Breadth
+
+Circle
+π × Radius × Radius
+
+\[ \text{Manufacturing Cost}=\text{Area}\times\text{Material Rate} \]
+Use π = 3.141592653589793.
+
+Input Format
+
+The first line contains an integer N representing the number of manufacturing orders.
+The next N lines contain the shape type, dimensions and material type.
+
+Shape types:
+1 – Square: Side and material type.
+2 – Rectangle: Length, breadth and material type.
+3 – Circle: Radius and material type.
+
+Material types:
+1 – Steel
+2 – Aluminium
+3 – Copper
+
+Output Format
+
+Print the manufacturing cost of each order on a separate line, rounded to two decimal places.
+The last line contains the combined manufacturing cost of all orders, rounded to two decimal places.
+
+Sample Input 1:
+3
+1 4 1
+2 5 3 2
+3 2.0 1
+
+Sample Output 1:
+80.00
+120.00
+62.83
+262.83
+
+Sample Input 2:
+1
+1 10 3
+
+Sample Output 2:
+1200.00
+1200.00
+
+Sample Input 3:
+2 10 5 1
+2 4 6 3
+
+Sample Output 3:
+250.00
+288.00
+538.00
+
+Sample Input 4:
+2
+3 1.0 2
+3 3.0 3
+
+Sample Output 4:
+25.13
+339.29
+364.42
+
+Sample Input 5:
+3
+1 5 2
+2 5 5 2
+1 5 3
+
+Sample Output 5:
+200.00
+200.00
+300.00
+700.00
+
+Sample Input 6:
+3
+1 2 1
+2 2 3 3
+3 0.5 2
+
+Sample Output 6:
+20.00
+72.00
+6.28
+98.28
+
+Constraints
+
+1 ≤ N ≤ 10⁴
+1 ≤ side, length, breadth ≤ 1000
+0.1 ≤ radius ≤ 1000
+1 ≤ shapeType ≤ 3
+1 ≤ materialType ≤ 3
+
+Method overloading must be implemented.
+All three cost calculation methods must have the same name.
+The circular plate method must accept the radius using the double data type.
+Use Math.PI for circular area calculations.
+Do not round individual costs before calculating the combined cost.
+
+Expected time complexity: O(N).
+Expected auxiliary space complexity: O(1).
+
+program:
+import java.util.*;
+class ManufacturingEstimator {
+    double getMaterialRate(int material) {
+        switch(material){
+            case 1:
+                return 5;
+            case 2:
+                return 8;
+            case 3:
+                return 12;
+            default:
+                return 0;
+        }
+    }
+    double calculateCost(int side,int material){
+        double area=side*side;
+        return area*getMaterialRate(material);
+    }
+    double calculateCost(int length,int breadth,int material) {
+        double area=length*breadth;
+        return area*getMaterialRate(material);
+    }
+    double calculateCost(double radius,int material) {
+        double area=Math.PI*radius*radius;
+        return area*getMaterialRate(material);
+    }
+}
+public class Day8 {
+    public static void main(String[] args){
+        Scanner sc=new Scanner(System.in);
+        ManufacturingEstimator obj=new ManufacturingEstimator();
+        int n=sc.nextInt();
+        double total=0;
+        for (int i=0;i<n;i++) {
+            int shape=sc.nextInt();
+            double cost=0;
+            switch(shape){
+                case 1:
+                    int side=sc.nextInt();
+                    int material1=sc.nextInt();
+                    cost=obj.calculateCost(side,material1);
+                    break;
+                case 2:
+                    int length=sc.nextInt();
+                    int breadth=sc.nextInt();
+                    int material2=sc.nextInt();
+                    cost=obj.calculateCost(length,breadth,material2);
+                    break;
+                case 3:
+                    double radius=sc.nextDouble();
+                    int material3=sc.nextInt();
+                    cost=obj.calculateCost(radius,material3);
+                    break;
+            }
+            System.out.printf("%.2f%n",cost);
+            total+=cost;
+        }
+        System.out.printf("%.2f%n",total);
+        sc.close();
+    }
+}
+o/p:
+in->3
+in->1 4 1
+
+out->80.00
+
+in->2 5 3 2
+
+out->120.00
+
+in->3 2.0 1
+in->62.83
+
+out->262.83
+PS C:\Placement>
+======================================================================================================================================
+								HOME WORK
+problem 1:
+
+Problem 1: The International Travel Expense Management System
+Difficulty: Intermediate
+
+Concepts: Method overloading, different numbers of parameters, return values and conditional statements.
+
+Problem Statement
+An international travel agency managed by Mr. Christopher provides customized travel packages for individuals, families and corporate organizations.
+
+The travel expenses vary depending on the services selected by customers. Some customers require only transportation, while others require accommodation and food arrangements.
+
+The agency charges ₹12 per kilometre for transportation, ₹1500 per day for accommodation and ₹500 per person per day for food.
+
+Customers whose total travel expenses reach or exceed ₹10000 receive a 10% discount on their entire travel expense.
+
+The travel coordinator, Ananya, wants to develop a unified expense calculation system that accepts different combinations of travel requirements without maintaining separate method names for each package.
+
+Given the travel requirements, calculate the original travel expense, discount and final payable amount.
+
+Class and Method Requirements
+Define a class named TravelExpense.
+
+Implement the following overloaded methods:
+
+double calculateExpense(int distance) – Calculates transportation expenses.
+
+double calculateExpense(int distance, int days) – Calculates transportation and accommodation expenses.
+
+double calculateExpense(int distance, int days, int persons) – Calculates transportation, accommodation and food expenses.
+
+Additional methods:
+
+double calculateDiscount(double amount)
+
+double calculateFinalAmount(double amount)
+
+Input Format
+The first line contains an integer T representing the package type.
+
+T = 1: Transportation only.
+
+T = 2: Transportation and accommodation.
+
+T = 3: Transportation, accommodation and food.
+
+The second line contains the corresponding parameters.
+
+Output Format
+The first line contains the original travel expense.
+
+The second line contains the discount amount.
+
+The third line contains the final payable amount.
+
+Display all monetary values rounded to two decimal places.
+
+Sample Input 1:
+
+1
+100
+
+Sample Output 1:
+
+1200.00
+0.00
+1200.00
+
+Sample Input 2:
+
+2
+200 3
+
+Sample Output 2:
+
+6900.00
+0.00
+6900.00
+
+Sample Input 3:
+
+3
+300 4 2
+
+Sample Output 3:
+
+13600.00
+1360.00
+12240.00
+
+Sample Input 4:
+
+1
+1000
+
+Sample Output 4:
+
+12000.00
+1200.00
+10800.00
+
+Sample Input 5:
+
+2
+500 4
+
+Sample Output 5:
+
+12000.00
+1200.00
+10800.00
+
+Sample Input 6:
+
+3
+250 2 4
+
+Sample Output 6:
+
+10000.00
+1000.00
+9000.00
+
+Constraints
+1 ≤ T ≤ 3
+
+1 ≤ distance ≤ 10000
+
+1 ≤ days ≤ 365
+
+1 ≤ persons ≤ 100
+
+All three expense calculation methods must have the same name.
+
+Discount calculation must be performed using a separate method.
+
+Accommodation charges are calculated per day, not per person.
+
+Expected time complexity: O(1).
+
+Expected auxiliary space complexity: O(1).
+
+program:
+import java.util.*;
+class TravelExpense{
+    double calculateExpense(int distance) {
+        return distance*12;
+    }
+    double calculateExpense(int distance,int days){
+        return(distance*12)+(days*1500);
+    }
+    double calculateExpense(int distance,int days,int persons) {
+        return(distance*12)+(days*1500)
+                + (days*persons*500);
+    }
+    double calculateDiscount(double amount) {
+        if (amount>=10000) {
+            return amount*0.10;
+        }
+        return 0;
+    }
+    double calculateFinalAmount(double amount) {
+        return amount -calculateDiscount(amount);
+    }
+}
+public class Day8{
+    public static void main(String[] args){
+        Scanner sc=new Scanner(System.in);
+        int t=sc.nextInt();
+        TravelExpense obj=new TravelExpense();
+        double amount=0;
+        switch (t) {
+            case 1:
+                int distance=sc.nextInt();
+                amount=obj.calculateExpense(distance);
+                break;
+            case 2:
+                distance=sc.nextInt();
+                int days=sc.nextInt();
+                amount=obj.calculateExpense(distance,days);
+                break;
+            case 3:
+                distance=sc.nextInt();
+                days=sc.nextInt();
+                int persons=sc.nextInt();
+                amount=obj.calculateExpense(distance,days,persons);
+                break;
+        }
+        double discount=obj.calculateDiscount(amount);
+        double finalAmount=obj.calculateFinalAmount(amount);
+        System.out.printf("%.2f%n",amount);
+        System.out.printf("%.2f%n",discount);
+        System.out.printf("%.2f%n",finalAmount);
+        sc.close();
+    }
+}
+o/p:
+in->1
+in->100
+out->
+1200.00
+0.00
+1200.00
+PS C:\Placement> 
+----------------------------------------------------------------
+problem 2:
+
+Problem 2: The Automated Warehouse Stock Management System
+Difficulty: Intermediate to Advanced
+
+Concepts: Method overloading, arrays as parameters, different parameter types and object state management.
+
+Problem Statement
+A wholesale distribution company managed by Mr. Benjamin maintains a warehouse containing thousands of identical products.
+
+Products arrive at the warehouse through different suppliers. Some suppliers deliver products individually, while others deliver products in multiple boxes containing an equal number of products. Large suppliers deliver several boxes containing different quantities.
+
+The warehouse supervisor, Keerthana, wants to develop a stock management system capable of processing all three delivery methods through a common operation.
+
+However, the warehouse has a maximum storage capacity. Whenever a delivery exceeds the remaining storage capacity, the entire delivery must be rejected.
+
+The company also wants to determine the number of successful deliveries, rejected deliveries and the final quantity of products available in the warehouse.
+
+Class and Method Requirements
+Define a class named Warehouse.
+
+Private instance variables:
+
+int capacity
+
+int currentStock
+
+int successfulDeliveries
+
+int rejectedDeliveries
+
+Constructor:
+
+- Warehouse(int capacity, int currentStock)
+
+Overloaded methods:
+
+boolean addStock(int quantity) – Adds individual products.
+
+boolean addStock(int boxes, int productsPerBox) – Adds products delivered in equal-sized boxes.
+
+boolean addStock(int[] quantities) – Adds products delivered in boxes of different quantities.
+
+Additional methods:
+
+int getAvailableSpace()
+
+void displaySummary()
+
+Each delivery must be accepted or rejected as a complete operation.
+
+Input Format
+The first line contains two integers representing the warehouse capacity and initial stock.
+
+The second line contains an integer N representing the number of deliveries.
+
+The next N lines contain the delivery type followed by the required parameters.
+
+Type 1: 1 quantity
+
+Type 2: 2 boxes productsPerBox
+
+Type 3: 3 K quantity1 quantity2 ... quantityK
+
+For Type 3, K represents the number of boxes.
+
+Output Format
+For each delivery, print Accepted or Rejected.
+
+After processing all deliveries, print the following on separate lines:
+
+Final stock quantity.
+
+Remaining storage capacity.
+
+Number of successful and rejected deliveries, separated by a space.
+
+Sample Input 1:
+
+100 20
+3
+1 10
+2 3 5
+3 3 5 10 15
+
+Sample Output 1:
+
+Accepted
+Accepted
+Accepted
+75
+25
+3 0
+
+Sample Input 2:
+
+50 30
+3
+1 25
+2 2 5
+1 10
+
+Sample Output 2:
+
+Rejected
+Accepted
+Accepted
+50
+0
+2 1
+
+Sample Input 3:
+
+100 0
+2
+3 4 10 20 30 40
+1 1
+
+Sample Output 3:
+
+Accepted
+Rejected
+100
+0
+1 1
+
+Sample Input 4:
+
+200 100
+3
+2 5 10
+3 3 20 20 20
+1 50
+
+Sample Output 4:
+
+Accepted
+Rejected
+Accepted
+200
+0
+2 1
+
+Sample Input 5:
+
+50 50
+2
+1 5
+2 1 10
+
+Sample Output 5:
+
+Rejected
+Rejected
+50
+0
+0 2
+
+Sample Input 6:
+
+500 100
+4
+1 50
+2 10 20
+3 3 30 40 50
+1 40
+
+Sample Output 6:
+
+Accepted
+Accepted
+Accepted
+Rejected
+470
+30
+3 1
+
+Constraints
+1 ≤ capacity ≤ 10⁹
+
+0 ≤ currentStock ≤ capacity
+
+1 ≤ N ≤ 10⁵
+
+1 ≤ quantity ≤ 10⁶
+
+1 ≤ boxes, productsPerBox ≤ 10⁶
+
+1 ≤ K ≤ 1000
+
+The total number of box quantities across all deliveries will not exceed 10⁶.
+
+All three overloaded methods must be implemented.
+
+A rejected delivery must not modify the current stock.
+
+Each delivery must be counted exactly once.
+
+Use long for intermediate multiplication and summation to avoid integer overflow.
+
+Expected time complexity: O(N + S), where S is the total number of box quantities processed.
+
+program:
+
+import java.util.*;
+class Warehouse{
+    private int capacity;
+    private int currentStock;
+    private int successfulDeliveries;
+    private int rejectedDeliveries;
+    Warehouse(int capacity,int currentStock) {
+        this.capacity=capacity;
+        this.currentStock=currentStock;
+        this.successfulDeliveries=0;
+        this.rejectedDeliveries=0;
+    }
+    int getAvailableSpace(){
+        return capacity-currentStock;
+    }
+    boolean addStock(int quantity){
+        if (quantity<=getAvailableSpace()) {
+            currentStock+=quantity;
+            successfulDeliveries++;
+            return true;
+        }
+        rejectedDeliveries++;
+        return false;
+    }
+    boolean addStock(int boxes,int productsPerBox){
+        long total=(long) boxes*productsPerBox;
+        if (total<=getAvailableSpace()){
+            currentStock+=(int)total;
+            successfulDeliveries++;
+            return true;
+        }
+        rejectedDeliveries++;
+        return false;
+    }
+    boolean addStock(int[] quantities) {
+        long total=0;
+        for (int q:quantities) {
+            total+=q;
+        }
+        if (total<=getAvailableSpace()){
+            currentStock+=(int)total;
+            successfulDeliveries++;
+            return true;
+        }
+        rejectedDeliveries++;
+        return false;
+    }
+    void displaySummary() {
+        System.out.println(currentStock);
+        System.out.println(getAvailableSpace());
+        System.out.println(successfulDeliveries+" "+rejectedDeliveries);
+    }
+}
+public class Day8{
+    public static void main(String[] args){
+        Scanner sc=new Scanner(System.in);
+        int capacity=sc.nextInt();
+        int currentStock=sc.nextInt();
+        Warehouse obj=new Warehouse(capacity,currentStock);
+        int n=sc.nextInt();
+        for (int i=0;i<n;i++) {
+            int type=sc.nextInt();
+            boolean result=false;
+            switch(type){
+                case 1:
+                    int quantity=sc.nextInt();
+                    result=obj.addStock(quantity);
+                    break;
+                case 2:
+                    int boxes=sc.nextInt();
+                    int productsPerBox=sc.nextInt();
+                    result=obj.addStock(boxes,productsPerBox);
+                    break;
+                case 3:
+                    int k=sc.nextInt();
+                    int[] quantities=new int[k];
+                    for (int j=0;j<k;j++){
+                        quantities[j]=sc.nextInt();
+                    }
+                    result=obj.addStock(quantities);
+                    break;
+            }
+            if(result){
+                System.out.println("Accepted");
+            } else {
+                System.out.println("Rejected");
+            }
+        }
+        obj.displaySummary();
+        sc.close();
+    }
+}
+o/p:
+in->100 20
+in->3
+in->1 10
+out->Accepted
+in->2 3 5
+out->Accepted
+in->3 3 5 10 15
+out->
+Accepted
+75
+25
+3 0
+PS C:\Placement> 
+------------------------------------------------------------------------------------------------------------------------------------------
+problem 3:
+Problem 3: The Professional Recruitment Evaluation System
+Difficulty: Intermediate to Advanced
+
+Concepts: Method overloading, primitive parameters, object parameters and arrays.
+
+Problem Statement
+A multinational software organization managed by Dr. Fernandez conducts recruitment examinations through different assessment formats.
+
+Some candidates participate only in a technical examination, while others attend both technical and communication examinations. Experienced candidates undergo an additional practical assessment.
+
+The recruitment department follows different evaluation policies depending on the assessment format.
+
+Assessment format
+
+Final score calculation
+
+Technical examination only
+
+Technical score
+
+Technical and communication
+
+70% technical + 30% communication
+
+Technical, communication and practical
+
+50% technical + 20% communication + 30% practical
+
+For group assessments, the organization calculates the arithmetic mean of all participating candidates' final scores.
+
+Candidates or groups obtaining a final score of at least 85 are classified as Excellent, those obtaining at least 70 are classified as Selected, those obtaining at least 50 are classified as Waiting List, and the remaining candidates are classified as Rejected.
+
+The recruitment coordinator, Pavithra, wants to process all assessment formats using a unified evaluation method.
+
+Class and Method Requirements
+Class: Candidate
+
+Instance variables:
+
+String candidateName
+
+double finalScore
+
+Constructor:
+
+- Candidate(String candidateName, double finalScore)
+
+Class: RecruitmentEvaluator
+
+Overloaded methods:
+
+double evaluate(int technical)
+
+double evaluate(int technical, int communication)
+
+double evaluate(int technical, int communication, int practical)
+
+double evaluate(Candidate[] candidates)
+
+Additional method:
+
+- String determineStatus(double score)
+
+Input Format
+The first line contains an integer T representing the assessment format.
+
+T = 1: Technical score.
+
+T = 2: Technical and communication scores.
+
+T = 3: Technical, communication and practical scores.
+
+T = 4: An integer N followed by N lines containing candidate names and their previously calculated final scores.
+
+Output Format
+The first line contains the final score rounded to two decimal places.
+
+The second line contains the recruitment status.
+
+Sample Input 1:
+
+1
+90
+
+Sample Output 1:
+
+90.00
+Excellent
+
+Sample Input 2:
+
+2
+80 60
+
+Sample Output 2:
+
+74.00
+Selected
+
+Sample Input 3:
+
+3
+90 80 70
+
+Sample Output 3:
+
+82.00
+Selected
+
+Sample Input 4:
+
+4
+3
+Arun 80
+Meera 90
+David 100
+
+Sample Output 4:
+
+90.00
+Excellent
+
+Sample Input 5:
+
+3
+50 40 60
+
+Sample Output 5:
+
+51.00
+Waiting List
+
+Sample Input 6:
+
+4
+4
+John 30
+Sophia 40
+Kevin 50
+Priya 60
+
+Sample Output 6:
+
+45.00
+Rejected
+
+Constraints
+1 ≤ T ≤ 4
+
+1 ≤ N ≤ 10⁵
+
+0 ≤ assessmentScore ≤ 100
+
+0 ≤ finalScore ≤ 100
+
+Candidate names contain English letters only.
+
+All four overloaded methods must be implemented.
+
+Group assessments must use an array of Candidate objects.
+
+Recruitment status must be determined using the unrounded final score.
+
+Expected time complexity: O(N) for group assessments and O(1) for individual assessments.
+
+program:
+import java.util.*;
+class Candidate{
+    String candidateName;
+    double finalScore;
+    Candidate(String candidateName, double finalScore) {
+        this.candidateName=candidateName;
+        this.finalScore=finalScore;
+    }
+}
+class RecruitmentEvaluator{
+    double evaluate(int technical){
+        return technical;
+    }
+    double evaluate(int technical,int communication){
+        return (technical*0.70)+(communication*0.30);
+    }
+    double evaluate(int technical,int communication,int practical) {
+        return (technical*0.50)
+                +(communication*0.20)
+                +(practical*0.30);
+    }
+    double evaluate(Candidate[] candidates){
+        double total=0;
+        for (int i=0;i<candidates.length;i++){
+            total+=candidates[i].finalScore;
+        }
+        return total/candidates.length;
+    }
+    String determineStatus(double score){
+        if(score>=85){
+            return "Excellent";
+        } else if(score>=70){
+            return "Selected";
+        } else if(score>=50){
+            return "Waiting List";
+        }else{
+            return "Rejected";
+        }
+    }
+}
+public class Day8{
+    public static void main(String[] args){
+        Scanner sc=new Scanner(System.in);
+        RecruitmentEvaluator obj=new RecruitmentEvaluator();
+        int t=sc.nextInt();
+        double score=0;
+        switch(t){
+            case 1:
+                int technical=sc.nextInt();
+                score=obj.evaluate(technical);
+                break;
+            case 2:
+                technical=sc.nextInt();
+                int communication=sc.nextInt();
+                score=obj.evaluate(technical,communication);
+                break;
+            case 3:
+                technical=sc.nextInt();
+                communication=sc.nextInt();
+                int practical=sc.nextInt();
+                score=obj.evaluate(technical,communication,practical);
+                break;
+            case 4:
+                int n=sc.nextInt();
+                Candidate[] candidates=new Candidate[n];
+                for (int i=0;i<n;i++){
+                    String name=sc.next();
+                    double finalScore=sc.nextDouble();
+                    candidates[i]=new Candidate(name,finalScore);
+                }
+                score=obj.evaluate(candidates);
+                break;
+        }
+        System.out.printf("%.2f%n",score);
+        System.out.println(obj.determineStatus(score));
+        sc.close();
+    }
+}
+o/p:
+in->1
+in->90
+out->
+90.00
+Excellent
+PS C:\Placement> 
+================================================================================================================================================================
